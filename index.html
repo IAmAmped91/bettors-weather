@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bettors Weather — The Fleet</title>
+<meta name="description" content="The AMP&amp;MORE fleet — ten sports-betting intelligence apps, one engine. Built for bettors, not bookies.">
+<meta name="theme-color" content="#0A0D13">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='88'%3E%E2%9A%A1%3C/text%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Bettors Weather — The Whole Board">
+<meta property="og:description" content="Ten sports-betting intelligence apps, one engine. Built for bettors, not bookies.">
+<meta property="og:url" content="https://iamamped91.github.io/bettors-weather/">
+<meta property="og:image" content="https://iamamped91.github.io/bettors-weather/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Bettors Weather — The Whole Board">
+<meta name="twitter:description" content="Ten sports-betting intelligence apps, one engine.">
+<meta name="twitter:image" content="https://iamamped91.github.io/bettors-weather/og.png">
+</head>
+<body>
+<style>
+  /* ── Bettors Weather · AMP&MORE fleet board ──────────────────────────────
+     A deliberate single dark world — a late-night sportsbook / broadcast board.
+     Committed dark; the viewer's theme toggle intentionally leaves it as-is.   */
+  :root{
+    --ink:#0A0D13; --ink-2:#0E131C; --surface:#131A25; --surface-2:#1A2434;
+    --line:#26313F; --line-soft:#1C2634;
+    --gold:#FDCB3C; --gold-deep:#E0AE1E; --gold-dim:#7a6524;
+    --text:#EAF1F9; --muted:#8794A7; --muted-2:#5E6B7D;
+    --live:#46D98E;
+    --display:"Helvetica Neue",Helvetica,Arial,sans-serif;
+    --cond:"Arial Narrow","Helvetica Neue Condensed",var(--display);
+    --mono:ui-monospace,"SF Mono","Cascadia Code",Menlo,Consolas,monospace;
+    --body:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{
+    background:var(--ink); color:var(--text); font-family:var(--body);
+    line-height:1.5; -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  /* ambient storm ground */
+  .bg{position:fixed; inset:0; z-index:-2; background:
+      radial-gradient(120% 80% at 50% -10%, #16202f 0%, var(--ink-2) 42%, var(--ink) 100%);}
+  #storm{position:fixed; inset:0; z-index:-1; opacity:.5;}
+  .scan{position:fixed; inset:0; z-index:-1; pointer-events:none; opacity:.35;
+    background:repeating-linear-gradient(0deg,transparent 0 3px, rgba(255,255,255,.012) 3px 4px);}
+
+  .wrap{max-width:1120px; margin:0 auto; padding:0 24px}
+
+  /* ── top bar ── */
+  .top{display:flex; align-items:center; justify-content:space-between;
+    padding:22px 0 18px; border-bottom:1px solid var(--line-soft); position:sticky; top:0;
+    background:linear-gradient(var(--ink),rgba(10,13,19,.86)); backdrop-filter:blur(6px); z-index:5}
+  .brand{display:flex; align-items:baseline; gap:10px; font-family:var(--display); font-weight:800;
+    letter-spacing:.14em; text-transform:uppercase; font-size:.82rem}
+  .brand b{color:var(--gold)}
+  .brand span{color:var(--muted-2); letter-spacing:.22em; font-size:.68rem}
+  .status{font-family:var(--mono); font-size:.72rem; color:var(--muted); display:flex; align-items:center; gap:9px}
+  .dot{width:8px; height:8px; border-radius:50%; background:var(--live);
+    box-shadow:0 0 0 0 rgba(70,217,142,.6); animation:pulse 2.6s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(70,217,142,.55)}70%{box-shadow:0 0 0 7px rgba(70,217,142,0)}100%{box-shadow:0 0 0 0 rgba(70,217,142,0)}}
+  .status b{color:var(--live); font-weight:600}
+
+  /* ── hero ── */
+  .hero{padding:76px 0 40px; text-align:center; position:relative}
+  .eyebrow{font-family:var(--mono); font-size:.72rem; letter-spacing:.34em; text-transform:uppercase;
+    color:var(--gold-deep); margin:0 0 22px}
+  h1{font-family:var(--display); font-weight:800; text-transform:uppercase; letter-spacing:-.02em;
+    line-height:.92; text-wrap:balance; margin:0; font-size:clamp(2.7rem,8.5vw,5.6rem);
+    background:linear-gradient(180deg,#fff 0%,#EAF1F9 40%,#B9C4D2 100%);
+    -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent}
+  h1 .amp{color:var(--gold); -webkit-text-fill-color:var(--gold); display:block; font-size:.5em; letter-spacing:.02em; margin-top:.28em}
+  .lede{max-width:60ch; margin:26px auto 0; color:#C2CDDB; font-size:clamp(1rem,2.1vw,1.24rem); text-wrap:pretty}
+  .lede b{color:var(--text); font-weight:600}
+  .meta-row{margin:30px auto 0; display:flex; flex-wrap:wrap; gap:10px 12px; justify-content:center;
+    font-family:var(--mono); font-size:.72rem; color:var(--muted); letter-spacing:.04em}
+  .chip{border:1px solid var(--line); border-radius:999px; padding:7px 14px; background:rgba(255,255,255,.015)}
+  .chip b{color:var(--gold); font-weight:600}
+
+  /* ── pillars ── */
+  .pillars{display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--line-soft);
+    border:1px solid var(--line-soft); border-radius:14px; overflow:hidden; margin:56px 0 8px}
+  .pillar{background:var(--ink-2); padding:24px 22px}
+  .pillar .k{font-family:var(--mono); font-size:.66rem; letter-spacing:.2em; text-transform:uppercase; color:var(--gold-deep)}
+  .pillar h3{font-family:var(--display); font-weight:700; margin:.5em 0 .4em; font-size:1.12rem; letter-spacing:-.01em}
+  .pillar p{margin:0; color:var(--muted); font-size:.9rem; line-height:1.5}
+  @media(max-width:720px){.pillars{grid-template-columns:1fr}}
+
+  /* ── fleet grid ── */
+  .sec-head{display:flex; align-items:baseline; justify-content:space-between; gap:16px; margin:64px 0 20px; flex-wrap:wrap}
+  .sec-head h2{font-family:var(--display); font-weight:800; text-transform:uppercase; letter-spacing:.02em; margin:0; font-size:1.5rem}
+  .sec-head .note{font-family:var(--mono); font-size:.72rem; color:var(--muted-2); letter-spacing:.06em}
+
+  .grid{display:grid; grid-template-columns:repeat(2,1fr); gap:16px}
+  @media(max-width:640px){.grid{grid-template-columns:1fr}}
+
+  .card{position:relative; display:flex; flex-direction:column; gap:12px;
+    background:linear-gradient(180deg,var(--surface),var(--ink-2));
+    border:1px solid var(--line); border-radius:14px; padding:20px 20px 18px;
+    text-decoration:none; color:inherit; overflow:hidden;
+    transition:transform .22s cubic-bezier(.2,.7,.3,1), border-color .22s, box-shadow .22s;
+    animation:rise .55s ease both}
+  .card::before{content:""; position:absolute; left:0; right:0; top:0; height:3px; background:var(--tint)}
+  .card::after{content:""; position:absolute; inset:0; border-radius:14px; pointer-events:none;
+    background:radial-gradient(120% 90% at 100% 0%, color-mix(in srgb,var(--tint) 16%,transparent), transparent 55%); opacity:.7}
+  .card:hover{transform:translateY(-4px); border-color:var(--gold-dim);
+    box-shadow:0 14px 40px -18px rgba(0,0,0,.9), 0 0 0 1px rgba(253,203,60,.12)}
+  .card:focus-visible{outline:2px solid var(--gold); outline-offset:3px}
+  .card-top{display:flex; align-items:center; justify-content:space-between; gap:12px; position:relative}
+  .tag{font-family:var(--mono); font-weight:600; font-size:.68rem; letter-spacing:.12em;
+    color:var(--tint); border:1px solid color-mix(in srgb,var(--tint) 45%,transparent);
+    background:color-mix(in srgb,var(--tint) 12%,transparent); padding:4px 9px; border-radius:6px}
+  .open{font-family:var(--mono); font-size:.72rem; color:var(--muted); letter-spacing:.04em; transition:color .2s}
+  .card:hover .open{color:var(--gold)}
+  .card h3{font-family:var(--display); font-weight:800; font-size:1.34rem; letter-spacing:-.01em; margin:2px 0 0; position:relative}
+  .card p{margin:0; color:var(--muted); font-size:.9rem; line-height:1.48; position:relative}
+  .card .url{font-family:var(--mono); font-size:.7rem; color:var(--muted-2); margin-top:auto; position:relative; letter-spacing:.02em}
+  .card:nth-child(1){animation-delay:.04s}.card:nth-child(2){animation-delay:.10s}
+  .card:nth-child(3){animation-delay:.16s}.card:nth-child(4){animation-delay:.22s}
+  .card:nth-child(5){animation-delay:.28s}.card:nth-child(6){animation-delay:.34s}
+  .card:nth-child(7){animation-delay:.40s}.card:nth-child(8){animation-delay:.46s}
+  .card:nth-child(9){animation-delay:.52s}.card:nth-child(10){animation-delay:.58s}
+  @keyframes rise{from{transform:translateY(18px)} to{transform:translateY(0)}}
+
+  /* ── hub strip ── */
+  .hub{margin:40px 0 0; border:1px dashed var(--line); border-radius:14px; padding:22px 24px;
+    display:flex; align-items:center; gap:18px; flex-wrap:wrap; background:rgba(255,255,255,.012)}
+  .hub .k{font-family:var(--mono); font-size:.66rem; letter-spacing:.2em; text-transform:uppercase; color:var(--gold-deep)}
+  .hub h3{font-family:var(--display); font-weight:700; margin:.35em 0 .2em; font-size:1.05rem}
+  .hub p{margin:0; color:var(--muted); font-size:.88rem}
+  .hub .brain{font-size:1.7rem; filter:grayscale(.2)}
+
+  /* ── footer ── */
+  footer{margin-top:72px; border-top:1px solid var(--line-soft); padding:34px 0 60px; text-align:center}
+  .foot-line{font-family:var(--display); font-weight:700; text-transform:uppercase; letter-spacing:.05em;
+    color:var(--text); font-size:1.05rem}
+  .foot-line b{color:var(--gold)}
+  .legal{margin:16px auto 0; max-width:60ch; font-family:var(--mono); font-size:.7rem; color:var(--muted-2);
+    line-height:1.7; letter-spacing:.02em}
+  .three{margin-top:18px; font-family:var(--mono); font-size:.68rem; letter-spacing:.18em; color:var(--gold-dim); text-transform:uppercase}
+
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important; transition:none!important}
+    .card{opacity:1; transform:none}
+    #storm{display:none}
+  }
+</style>
+
+<div class="bg"></div>
+<canvas id="storm"></canvas>
+<div class="scan"></div>
+
+<header class="top wrap" style="max-width:1120px">
+  <div class="brand"><b>AMP&amp;MORE</b><span>Bettors Weather</span></div>
+  <div class="status"><span class="dot"></span><b>10&nbsp;/&nbsp;10</b>&nbsp;CARTRIDGES&nbsp;LIVE</div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <p class="eyebrow">Wagering Intelligence Fleet</p>
+    <h1>The Whole Board.<span class="amp">Ten Sports · One Engine</span></h1>
+    <p class="lede">Ten betting-intelligence apps — one for every sport — built <b>for bettors, not bookies.</b> Each one reads the <i>situation</i>, not just the stat sheet, and shows you where the sportsbook's line is wrong.</p>
+    <div class="meta-row">
+      <span class="chip"><b>The Terminator</b> · situational lenses</span>
+      <span class="chip"><b>"Hey Echo"</b> · hands-free voice</span>
+      <span class="chip"><b>Honest by design</b> · no fake locks</span>
+    </div>
+  </section>
+
+  <section class="pillars" aria-label="What makes the fleet different">
+    <div class="pillar">
+      <div class="k">The Brain</div>
+      <h3>An engine, not a stat sheet</h3>
+      <p>The Terminator engine runs live situational lenses — matchup, form, venue, officials, rotation — and finds the gap between the real situation and the posted line. That gap is the edge.</p>
+    </div>
+    <div class="pillar">
+      <div class="k">The Mission</div>
+      <h3>Hands-free, for everybody</h3>
+      <p>Every app is voice-first. Say <b>"Hey Echo"</b> and drive it without touching the screen — accessibility built into the core, not bolted on.</p>
+    </div>
+    <div class="pillar">
+      <div class="k">The Standard</div>
+      <h3>It won't lie to your face</h3>
+      <p>Live data is shown as live; modeled as modeled. No fabricated locks, no fake confidence. If a read isn't sure, it says so.</p>
+    </div>
+  </section>
+
+  <div class="sec-head">
+    <h2>The Fleet</h2>
+    <span class="note">tap any cartridge to open it · opens in a new tab</span>
+  </div>
+
+  <section class="grid">
+    <a class="card" style="--tint:#4A82C4" href="https://money-on-the-mound.web.app" target="_blank" rel="noopener">
+      <div class="card-top"><span class="tag">MLB</span><span class="open">Open&nbsp;→</span></div>
+      <h3>Money on the Mound</h3>
+      <p>Baseball, read like a scout. Matchup, ballpark, home-plate umpire, and bullpen lenses surface where the line's soft.</p>
+      <span class="url">money-on-the-mound.web.app</span>
+    </a>
+
+    <a class="card" style="--tint:#3F8557" href="https://fourth-and-money.web.app" target="_blank" rel="noopener">
+      <div class="card-top"><span class="tag">NFL</span><span class="open">Open&nbsp;→</span></div>
+      <h3>Fourth and Money</h3>
+      <p>NFL spreads, totals, and player props run through live situational lenses — with smart stacks built from real edges only.</p>
+      <span class="url">fourth-and-money.web.app</span>
+    </a>
+
+    <a class="card" style="--tint:#E38240" href="https://in-the-paint.web.app" target="_blank" rel="noopener">
+      <div class="card-top"><span class="tag">NBA</span><span class="open">Open&nbsp;→</span></div>
+      <h3>In the Paint</h3>
+      <p>Basketball props and stacks scored by pace, matchup, and rotation risk — with an injury war room that flags who's really out.</p>
+      <span class="url">in-the-paint.web.app</span>
+    </a>
+
+    <a class="card" style="--tint:#37A56E" href="https://money-match-soccer.web.app" target="_blank" rel="noopener">
+      <div class="card-top"><span class="tag">SOC</span><span class="open">Open&nbsp;→</span></div>
+      <h3>Money Match</h3>
+      <p>Global soccer — the World Cup through the domestic leagues — with real-edge smart stacks and honest same-game caveats.</p>
+      <span class="url">money-match-soccer.web.app</span>
+    </a>
+
+    <a class="card" style="--tint:#5FB0DB" href="https://money-on-ice.web.app" target="_blank" rel="noopener">
+      <div class="card-top"><span class="tag">NHL</span><span class="open">Open&nbsp;→</span></div>
+      <h3>Money on Ice</h3>
+      <p>Hockey lines and props read off pace, goalie confirmation, and special-teams signals on a live rink.</p>
+      <span class="url">money-on-ice.web.app</span>
+    </a>
+
+    <a class="card" style="--tint:#D24B47" href="https://knockout-money.web.app" target="_blank" rel="noopener">
+      <div class="card-top"><span class="tag">BOX / MMA</span><span class="open">Open&nbsp;→</span></div>
+      <h3>Knockout Money</h3>
+      <p>Combat sports by style and tale-of-the-tape — moneyline, rounds, and method-of-victory value.</p>
+      <span class="url">knockout-money.web.app</span>
+    </a>
+
+    <a class="card" style="--tint:#8E6BE0" href="https://conference-cash.web.app" target="_blank" rel="noopener">
+      <div class="card-top"><span class="tag">NCAA</span><span class="open">Open&nbsp;→</span></div>
+      <h3>Conference Cash</h3>
+      <p>College football and hoops — where the public money and the real matchup pull in different directions.</p>
+      <span class="url">conference-cash.web.app</span>
+    </a>
+
+    <a class="card" style="--tint:#C2CAD6" href="https://fund-racing.web.app" target="_blank" rel="noopener">
+      <div class="card-top"><span class="tag">RACE</span><span class="open">Open&nbsp;→</span></div>
+      <h3>Fund Racing</h3>
+      <p>Racing-card intelligence — form, class, and pace shape the ticket instead of the morning line.</p>
+      <span class="url">fund-racing.web.app</span>
+    </a>
+
+    <a class="card" style="--tint:#A277F5" href="https://levelup-esports.web.app" target="_blank" rel="noopener">
+      <div class="card-top"><span class="tag">ESPORTS</span><span class="open">Open&nbsp;→</span></div>
+      <h3>Level Up</h3>
+      <p>Esports across five titles — map, meta, and roster edges the mainstream books haven't priced in.</p>
+      <span class="url">levelup-esports.web.app</span>
+    </a>
+
+    <a class="card" style="--tint:#79B443" href="https://world-class-sports.web.app" target="_blank" rel="noopener">
+      <div class="card-top"><span class="tag">GOLF / TENNIS</span><span class="open">Open&nbsp;→</span></div>
+      <h3>World Class</h3>
+      <p>Individual sports — field, form, and course-or-surface fit for outrights and head-to-head matchups.</p>
+      <span class="url">world-class-sports.web.app</span>
+    </a>
+  </section>
+
+  <div class="hub">
+    <div class="brain">🧠</div>
+    <div style="flex:1; min-width:220px">
+      <div class="k">The Hub · Bettors Weather</div>
+      <h3>One brain behind all ten</h3>
+      <p>The cartridges are the hands; the Brain is the shared intelligence, personas, and rank that tie the fleet together.</p>
+    </div>
+    <span class="status" style="font-size:.68rem"><span class="dot" style="background:var(--gold)"></span>IN&nbsp;THE&nbsp;WORKSHOP</span>
+  </div>
+
+  <footer>
+    <div class="foot-line">Built for bettors, <b>not bookies.</b></div>
+    <p class="legal">Analysis tools — not a sportsbook. No wagers are placed here. 21+ and only where legal. This is information, not betting advice. Gambling problem? Call 1-800-GAMBLER.</p>
+    <div class="three">△ 3FFF · Three Fingers, Finally Functioning · AMP&amp;MORE LLC</div>
+  </footer>
+</main>
+
+<script>
+  // Ambient "weather" — slow-drifting faint gold motes, echoing the apps' onboarding field.
+  (function(){
+    const rm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (rm) return;
+    const c = document.getElementById('storm'); if(!c) return;
+    const x = c.getContext('2d'); let w,h,pts,raf;
+    function size(){ w=c.width=innerWidth; h=c.height=innerHeight;
+      const n = Math.min(46, Math.round(w*h/42000));
+      pts = Array.from({length:n},()=>({
+        x:Math.random()*w, y:Math.random()*h,
+        r:Math.random()*1.6+0.4, s:Math.random()*0.22+0.05,
+        a:Math.random()*0.4+0.12 })); }
+    function tick(){
+      x.clearRect(0,0,w,h);
+      for(const p of pts){
+        p.y += p.s; if(p.y>h+4){ p.y=-4; p.x=Math.random()*w; }
+        x.beginPath(); x.arc(p.x,p.y,p.r,0,6.2832);
+        x.fillStyle='rgba(253,203,60,'+p.a+')'; x.fill();
+      }
+      raf=requestAnimationFrame(tick);
+    }
+    size(); tick();
+    let t; addEventListener('resize',()=>{ clearTimeout(t); t=setTimeout(()=>{cancelAnimationFrame(raf); size(); tick();},200); });
+  })();
+</script>
+
+</body>
+</html>
